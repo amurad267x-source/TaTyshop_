@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<h2>Корзина</h2>
+<div id="cart"></div>
+<button onclick="checkout()">Оформить</button>
+
+<script>
+let cart=JSON.parse(localStorage.getItem("cart")||"[]")
+let total=0
+const c=document.getElementById("cart")
+cart.forEach(i=>{
+ total+=i.price*i.quantity
+ c.innerHTML+=`<p>${i.title} - ${i.price} TON</p>`
+})
+c.innerHTML+=`<h3>Итого: ${total} TON</h3>`
+
+function checkout(){
+ location="/checkout.html"
+}
+</script>
+</body>
+</html>

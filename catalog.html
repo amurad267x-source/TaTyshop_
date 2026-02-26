@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<h2>Каталог</h2>
+<div id="products"></div>
+<a href="/cart.html"><button>Корзина</button></a>
+
+<script>
+fetch("/functions/products")
+.then(r=>r.json())
+.then(data=>{
+ const container=document.getElementById("products")
+ data.forEach(p=>{
+  container.innerHTML+=`
+   <div class="card">
+    <img src="${p.image}" width="150"/>
+    <h3>${p.title}</h3>
+    <p>${p.price} TON</p>
+    <button onclick='addToCart(${JSON.stringify(p)})'>В корзину</button>
+   </div>`
+ })
+})
+
+function addToCart(p){
+ let cart=JSON.parse(localStorage.getItem("cart")||"[]")
+ cart.push({...p,quantity:1})
+ localStorage.setItem("cart",JSON.stringify(cart))
+ alert("Добавлено")
+}
+</script>
+</body>
+</html>

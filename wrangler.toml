@@ -1,0 +1,16 @@
+name = "tatyshop"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tatyshop-db"
+database_id = "YOUR_D1_ID"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "YOUR_KV_ID"
+
+[vars]
+GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID"
+TON_RECEIVER = "YOUR_TON_WALLET"
+TON_API = "https://toncenter.com/api/v2"
