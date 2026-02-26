@@ -2,28 +2,31 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaTyshop</title>
 <link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/app.js"></script>
 </head>
 <body>
-<h2>Вход</h2>
-<div id="g_id_onload"
- data-client_id="YOUR_GOOGLE_CLIENT_ID"
- data-callback="handleCredentialResponse">
-</div>
-<div class="g_id_signin"></div>
+<header class="header">
+  <div class="container flex-between">
+    <h1 class="logo">TaTyshop</h1>
+    <nav>
+      <a href="/catalog.html">Каталог</a>
+      <a href="/cart.html">Корзина</a>
+      <a href="/profile.html">ЛК</a>
+      <button onclick="logout()">Выйти</button>
+    </nav>
+  </div>
+</header>
+<main class="container content">
 
-<script>
-function handleCredentialResponse(response) {
- fetch("/functions/verify-google", {
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({credential:response.credential})
- }).then(r=>r.json()).then(d=>{
-   localStorage.setItem("session", d.session)
-   location="/catalog.html"
- })
-}
-</script>
+<h2>Оформление заказа</h2>
+<div id="summary"></div>
+<div id="ton-connect"></div>
+<button class="primary" onclick="pay()">Оплатить TON</button>
+<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+
+</main>
 </body>
 </html>

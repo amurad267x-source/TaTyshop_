@@ -1,27 +1,30 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<link rel="stylesheet" href="/assets/style.css">
-</head>
-<body>
-<h2>Корзина</h2>
-<div id="cart"></div>
-<button onclick="checkout()">Оформить</button>
+export async function onRequestPost({ request, env }) {
+ const { orderId, txHash } = await request.json()
 
-<script>
-let cart=JSON.parse(localStorage.getItem("cart")||"[]")
-let total=0
-const c=document.getElementById("cart")
-cart.forEach(i=>{
- total+=i.price*i.quantity
- c.innerHTML+=`<p>${i.title} - ${i.price} TON</p>`
-})
-c.innerHTML+=`<h3>Итого: ${total} TON</h3>`
+ const order = await env.DB.prepare(
+  "SELECT total FROM orders WHERE id=?"
+ ).bind(orderId).first()
 
-function checkout(){
- location="/checkout.html"
+ if(!order) return new Response("Order not found",{status:404})
+
+ const tx = await fetch(
+  `${env.TON_API}/getTransactions?address=${env.TON_RECEIVER}&limit=20`
+ )
+
+ const data = await tx.json()
+
+ const found = data.result.find(t=>t.transaction_id.hash===txHash)
+
+ if(!found) return new Response("Transaction not found",{status:400})
+
+ const amount = Number(found.in_msg.value)/1e9
+
+ if(amount < order.total)
+   return new Response("Amount mismatch",{status:400})
+
+ await env.DB.prepare(
+  "UPDATE orders SET status='paid', tx_hash=? WHERE id=?"
+ ).bind(txHash,orderId).run()
+
+ return Response.json({success:true})
 }
-</script>
-</body>
-</html>

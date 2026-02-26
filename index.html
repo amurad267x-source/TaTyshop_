@@ -2,12 +2,28 @@
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TaTyshop</title>
 <link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/app.js"></script>
 </head>
 <body>
-<h1>Магазин переводных татуировок TaTyshop</h1>
-<a href="/login.html"><button>Войти через Google</button></a>
-<a href="/catalog.html"><button>Перейти в каталог</button></a>
+<header class="header">
+  <div class="container flex-between">
+    <h1 class="logo">TaTyshop</h1>
+    <nav>
+      <a href="/catalog.html">Каталог</a>
+      <a href="/cart.html">Корзина</a>
+      <a href="/profile.html">ЛК</a>
+      <button onclick="logout()">Выйти</button>
+    </nav>
+  </div>
+</header>
+<main class="container content">
+
+<h2>Каталог</h2>
+<div id="products" class="grid"></div>
+
+</main>
 </body>
 </html>

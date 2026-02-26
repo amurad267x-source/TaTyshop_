@@ -2,42 +2,29 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaTyshop</title>
 <link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/app.js"></script>
 </head>
 <body>
-<h2>Оплата TON</h2>
-<div id="ton-connect"></div>
-<button onclick="pay()">Оплатить</button>
+<header class="header">
+  <div class="container flex-between">
+    <h1 class="logo">TaTyshop</h1>
+    <nav>
+      <a href="/catalog.html">Каталог</a>
+      <a href="/cart.html">Корзина</a>
+      <a href="/profile.html">ЛК</a>
+      <button onclick="logout()">Выйти</button>
+    </nav>
+  </div>
+</header>
+<main class="container content">
 
-<script>
-const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
- manifestUrl: 'https://tonconnect8888.pages.dev/tonconnect.manifest.json',
- buttonRootId: 'ton-connect'
-})
+<h2>Корзина</h2>
+<div id="cart"></div>
+<button class="primary" onclick="goCheckout()">Перейти к оплате</button>
 
-async function pay(){
- let cart=JSON.parse(localStorage.getItem("cart")||"[]")
- let total=cart.reduce((s,i)=>s+i.price*i.quantity,0)
-
- const tx = {
-  validUntil: Math.floor(Date.now()/1000)+600,
-  messages:[{
-    address:"YOUR_TON_WALLET",
-    amount:(total*1e9).toString()
-  }]
- }
-
- const result = await tonConnectUI.sendTransaction(tx)
-
- await fetch("/functions/verify-ton",{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({txHash:result.boc})
- })
-
- alert("Оплата отправлена на проверку")
-}
-</script>
+</main>
 </body>
 </html>
